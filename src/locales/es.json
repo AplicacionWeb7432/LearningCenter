@@ -1,0 +1,25 @@
+﻿{
+  "option": {
+    "home" : "Inicio",
+    "about" : "Acerca de ",
+    "Categories" : "Categoroas"
+  },
+  "authoring-phrase" : {
+    "intro": "Hecho con",
+    "use" : "utilizando",
+    "author" : "por el Equipo de desarrollo {brand} "
+  },
+  "about" : {
+    "title" : "Acerca de Nosotro",
+    "content" : "ACME Learning Center es una plataforma educativa, parte de corporación ACME"
+  },
+  "home" : {
+    "title" : "Bienvenido",
+    "content" : "Bienvenido a  ACME Learning Center"
+  },
+  "page-not-found": {
+    "title": "Página no encontrada",
+    "content" : "La ruta {unavailable-route} no esta disponible.",
+    "go-home": "Ir al Inicio"
+  }
+}

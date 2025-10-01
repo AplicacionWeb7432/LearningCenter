@@ -1,0 +1,25 @@
+﻿{
+  "option": {
+    "home" : "Home",
+    "about" : "About",
+    "Categories" : "Categories"
+  },
+  "authoring-phrase" : {
+    "intro": "Made With",
+    "use" : "using",
+    "author" : "by {brand} Developer team"
+  },
+  "about" : {
+    "title" : "About us",
+    "content" : "ACME Learning Center is an Education Business Platform, part of ACME Corporation"
+  },
+  "home" : {
+    "title" : "Welcome",
+    "content" : "Welcome to ACME Learning Center"
+  },
+  "page-not-found": {
+    "title": "Page Not Found",
+    "content" : "The Path {unavailable-route} is not available.",
+    "go-home": "Go Home"
+  }
+}
