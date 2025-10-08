@@ -6,6 +6,8 @@ import "primeflex/primeflex.css";
 import "primeicons/primeicons.css";
 import Material from "@primeuix/themes/material";
 import PrimeVue from "primevue/config";
+import router from './router.js';
+import pinia from './pinia.js';
 import {
     Button,
     Card,
@@ -35,7 +37,6 @@ import {
     Toolbar,
     Tooltip,
 } from "primevue";
-import router from './router.js';
 
 createApp(App)
     .use(i18n)
@@ -48,7 +49,7 @@ createApp(App)
     .component("pv-checkbox", Checkbox)
     .component("pv-column", Column)
     .component("pv-confirm-dialog", ConfirmDialog)
-    .component("pv-datatable", DataTable)
+    .component("pv-data-table", DataTable)
     .component("pv-dialog", Dialog)
     .component("pv-drawer", Drawer)
     .component("pv-file-upload", FileUpload)
@@ -68,4 +69,5 @@ createApp(App)
     .component("pv-toolbar", Toolbar)
     .directive("tooltip", Tooltip)
     .use(router)
+    .use(pinia)
     .mount('#app')

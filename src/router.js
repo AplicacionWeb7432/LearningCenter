@@ -1,12 +1,13 @@
 ﻿import {createRouter, createWebHistory} from "vue-router";
 import Home from "./shared/presentations/views/home.vue";
-
+import publishingRoutes from "./publishing/presentation/publishing-router.js";
 const about = () => import("./shared/presentations/views/about.vue");
 const pageNotFound = () => import("./shared/presentations/views/page-not-found.vue");
 
 const routes = [
     {path: '/home', name:'home', component: Home, meta : {title: 'Home'}},
     {path: '/about', name:'about', component: about, meta : {title: 'About'}},
+    {path: '/publishing',      name: 'publishing', children: publishingRoutes },
     {path: '/:pathMath(.*)*', name: 'not-found', component: pageNotFound, meta : {title: 'Not Found'}},
     {path: '/', redirect: '/home'}
 ];
