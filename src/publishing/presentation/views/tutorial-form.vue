@@ -1,0 +1,79 @@
+﻿<script setup>
+
+import {useI18n} from "vue-i18n";
+import {useRoute, useRouter} from "vue-router";
+import usePublishingStore from "../../application/publishing.store.js";
+import {computed, onMounted, ref} from "vue";
+import {Tutorial} from "../../domain/model/tutorial.entity.js";
+
+const {t} = useI18n();
+const route = useRoute();
+const router = useRouter();
+const store = usePublishingStore();
+const {errors, categories, addTutorial, updateTutorial, fetchCategories} = store;
+
+const form = ref({title: '', summary: '', categoryid: null});
+const isEdit = computed(() => !!route.params.id);
+
+onMounted(() => {
+  if(!categories.length) fetchCategories();
+  if (isEdit.value) {
+    const tutorial = getTutorialById(route.params.id);
+    if (tutorial) {
+      form.value.title = tutorial.title;
+      form.value.summary = tutorial.summary;
+      form.value.categoryid = tutorial.categoryId;
+
+    }
+    else router.push({name: 'publishing-tutorials'});
+  }
+})
+
+function getTutorialById(id) {
+  return store.getTutorialById(id);
+}
+
+const saveTutorial =() =>{
+  const tutorial = new Tutorial({
+    id: isEdit.value ? route.params.id : null,
+    title: form.value.title,
+    summary: form.value.summary,
+    categoryId: form.value.categoryId
+  })
+  if (isEdit.value) updateTutorial(tutorial); else addTutorial(tutorial);
+  navigationBack();
+}
+const navigationBack = () => {
+  router.push({name: 'publishing-tutorials'});
+}
+</script>
+<template>
+  <div class="p-4">
+    <h1>{{isEdit ? t('tutorial.edit-title') :t('tutorial.new-title')}}</h1>
+    <form @submit.prevent="saveTutorial">
+      <div class="field mb-3">
+        <label for="title">{{ t('tutorial.title')}}</label>
+        <pv-input-text id="title" v-model="form.title" required class="w-full" />
+      </div>
+      <div class="field mb-3">
+        <label for="summary">{{ t('tutorial.summary')}}</label>
+        <pv-input-text id="summary" v-model="form.summary" rows="4" required class="w-full" />
+      </div>
+      <div class="field mb-3">
+        <label for="category">{{t('tutorial.category')}}</label>
+        <pv-select
+          id="category"
+          v-model="form.categoryId"
+          :options="categories"
+          optionLabel="name"
+          optionValue="id"
+          placeholder="Select a category"
+          class="w-full"
+          />
+      </div>
+      <pv-button type="submit" :label="t('tutorial.save')" icon="pi pi-save"/>
+      <pv-button :label="t('tutorial.cancel')" severity="secondary" class="ml-2" @click.prevent="navigationBack"/>
+    </form>
+  </div>
+</template>
+<style scoped></style>
